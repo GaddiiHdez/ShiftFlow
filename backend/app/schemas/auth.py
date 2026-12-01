@@ -33,4 +33,5 @@ class AuthUserResponse(BaseModel):
     email: str
     display_name: str
     csrf_token: str
+    session_token: str | None = None
     branches: list[AuthorizedBranchSummary]

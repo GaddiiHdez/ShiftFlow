@@ -130,7 +130,37 @@ def test_seed_idempotent_and_auth_isolation() -> None:
     )
     assert r_mutate.status_code == 403
 
-    # 10. Rate limit en login -> 429 tras 10 intentos fallidos
+    # 10. Autenticación móvil con X-Client-Type: mobile y Authorization: Bearer
+    mobile_client = TestClient(app)
+    m_login = mobile_client.post(
+        "/api/v1/auth/login",
+        headers={"X-Client-Type": "mobile"},
+        json={"email": "gerente@shiftflow.local", "password": DEV_DEFAULT_PASSWORD},
+    )
+    assert m_login.status_code == 200
+    m_token = m_login.json()["session_token"]
+    assert m_token is not None
+    mobile_client.cookies.clear()
+    assert (
+        mobile_client.get(
+            "/api/v1/auth/me", headers={"Authorization": f"Bearer {m_token}"}
+        ).status_code
+        == 200
+    )
+    assert (
+        mobile_client.post(
+            "/api/v1/auth/logout", headers={"Authorization": f"Bearer {m_token}"}
+        ).status_code
+        == 200
+    )
+    assert (
+        mobile_client.get(
+            "/api/v1/auth/me", headers={"Authorization": f"Bearer {m_token}"}
+        ).status_code
+        == 401
+    )
+
+    # 11. Rate limit en login -> 429 tras 10 intentos fallidos
     for _ in range(10):
         fail_res = reader_client.post(
             "/api/v1/auth/login",

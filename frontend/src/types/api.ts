@@ -14,6 +14,7 @@ export interface AuthUser {
   email: string;
   display_name: string;
   csrf_token: string;
+  session_token?: string | null;
   branches: AuthorizedBranch[];
 }
 

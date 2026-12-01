@@ -1,10 +1,71 @@
-const API_BASE_URL =
+import { Capacitor } from '@capacitor/core';
+
+const DEFAULT_API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api/v1';
 
+const API_URL_STORAGE_KEY = 'shiftflow_api_url';
+const MOBILE_TOKEN_STORAGE_KEY = 'shiftflow_mobile_token';
+
 let memoryCsrfToken: string | null = null;
+let memorySessionToken: string | null = null;
+
+export function isNativeMobile(): boolean {
+  try {
+    return Capacitor.isNativePlatform();
+  } catch {
+    return false;
+  }
+}
+
+export function getApiBaseUrl(): string {
+  try {
+    const custom = localStorage.getItem(API_URL_STORAGE_KEY);
+    if (custom && custom.trim()) {
+      return custom.trim().replace(/\/+$/, '');
+    }
+  } catch {
+    // ignorar si localStorage no está disponible
+  }
+  return DEFAULT_API_BASE_URL;
+}
+
+export function setApiBaseUrl(url: string): void {
+  try {
+    const cleaned = url.trim().replace(/\/+$/, '');
+    if (cleaned) {
+      localStorage.setItem(API_URL_STORAGE_KEY, cleaned);
+    } else {
+      localStorage.removeItem(API_URL_STORAGE_KEY);
+    }
+  } catch {
+    // ignorar
+  }
+}
 
 export function setCsrfToken(token: string | null): void {
   memoryCsrfToken = token;
+}
+
+export function getMobileSessionToken(): string | null {
+  if (memorySessionToken) return memorySessionToken;
+  try {
+    return localStorage.getItem(MOBILE_TOKEN_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setMobileSessionToken(token: string | null): void {
+  memorySessionToken = token;
+  try {
+    if (token) {
+      localStorage.setItem(MOBILE_TOKEN_STORAGE_KEY, token);
+    } else {
+      localStorage.removeItem(MOBILE_TOKEN_STORAGE_KEY);
+    }
+  } catch {
+    // ignorar
+  }
 }
 
 function readCsrfCookie(): string | null {
@@ -36,6 +97,11 @@ export async function apiFetch<T>(
     headers.set('Content-Type', 'application/json');
   }
 
+  const mobileToken = getMobileSessionToken();
+  if (mobileToken && !headers.has('Authorization')) {
+    headers.set('Authorization', `Bearer ${mobileToken}`);
+  }
+
   if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) {
     const csrf = memoryCsrfToken ?? readCsrfCookie();
     if (csrf) {
@@ -43,7 +109,7 @@ export async function apiFetch<T>(
     }
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetch(`${getApiBaseUrl()}${path}`, {
     ...options,
     headers,
     credentials: 'include',
@@ -77,7 +143,13 @@ export async function apiFetch<T>(
 }
 
 export async function downloadExcel(path: string, filename: string): Promise<void> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const headers = new Headers();
+  const mobileToken = getMobileSessionToken();
+  if (mobileToken) {
+    headers.set('Authorization', `Bearer ${mobileToken}`);
+  }
+  const response = await fetch(`${getApiBaseUrl()}${path}`, {
+    headers,
     credentials: 'include',
   });
   if (!response.ok) {

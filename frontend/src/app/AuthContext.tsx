@@ -6,7 +6,12 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { apiFetch, setCsrfToken } from '@/lib/api';
+import {
+  apiFetch,
+  isNativeMobile,
+  setCsrfToken,
+  setMobileSessionToken,
+} from '@/lib/api';
 import type { AuthUser, AuthorizedBranch } from '@/types/api';
 
 interface AuthContextValue {
@@ -58,10 +63,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(
     async (email: string, password: string) => {
+      const headers: Record<string, string> = {};
+      if (isNativeMobile()) {
+        headers['X-Client-Type'] = 'mobile';
+      }
       const logged = await apiFetch<AuthUser>('/auth/login', {
         method: 'POST',
+        headers,
         body: JSON.stringify({ email, password }),
       });
+      if (logged.session_token) {
+        setMobileSessionToken(logged.session_token);
+      }
       applyUser(logged);
     },
     [applyUser],
@@ -71,6 +84,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       await apiFetch('/auth/logout', { method: 'POST' });
     } finally {
+      setMobileSessionToken(null);
       applyUser(null);
     }
   }, [applyUser]);

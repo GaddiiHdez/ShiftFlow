@@ -27,6 +27,7 @@ ROLE_RANK: dict[str, int] = {
 class AuthContext:
     user: User
     session: UserSession
+    via_bearer: bool = False
 
 
 @dataclass(frozen=True)
@@ -89,15 +90,22 @@ def clear_auth_cookies(response: Response) -> None:
 def get_auth_context(
     db: Session = Depends(get_db),
     session_token: str | None = Cookie(default=None, alias=SESSION_COOKIE_NAME),
+    authorization: str | None = Header(default=None, alias="Authorization"),
 ) -> AuthContext:
-    """Obtiene el usuario autenticado y su sesión activa desde la cookie HttpOnly."""
-    if not session_token:
+    """Obtiene el usuario autenticado desde cookie HttpOnly o token Bearer móvil."""
+    raw_token = session_token
+    via_bearer = False
+    if authorization and authorization.lower().startswith("bearer "):
+        raw_token = authorization.split(" ", 1)[1].strip()
+        via_bearer = True
+
+    if not raw_token:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Sesión no iniciada o expirada.",
         )
 
-    token_hash = hash_session_token(session_token)
+    token_hash = hash_session_token(raw_token)
     now = datetime.now(UTC)
     stmt = (
         select(UserSession, User)
@@ -117,7 +125,7 @@ def get_auth_context(
         )
 
     user_session, user = row
-    return AuthContext(user=user, session=user_session)
+    return AuthContext(user=user, session=user_session, via_bearer=via_bearer)
 
 
 def verify_csrf(
@@ -125,8 +133,8 @@ def verify_csrf(
     auth: AuthContext = Depends(get_auth_context),
     csrf_header: str | None = Header(default=None, alias="X-CSRF-Token"),
 ) -> AuthContext:
-    """Exige token CSRF válido en mutaciones autenticadas."""
-    if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
+    """Exige token CSRF válido en mutaciones autenticadas por cookie."""
+    if not auth.via_bearer and request.method in {"POST", "PUT", "PATCH", "DELETE"}:
         if not csrf_header or not secrets.compare_digest(csrf_header, auth.session.csrf_token):
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,

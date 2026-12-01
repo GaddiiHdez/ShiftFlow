@@ -1,6 +1,6 @@
 from datetime import UTC, datetime
 
-from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -56,6 +56,7 @@ def login(
     request: Request,
     response: Response,
     db: Session = Depends(get_db),
+    client_type: str | None = Header(default=None, alias="X-Client-Type"),
 ) -> AuthUserResponse:
     """Inicia sesión con correo y contraseña y emite cookies HttpOnly + CSRF."""
     client_ip = request.client.host if request.client else "unknown"
@@ -85,6 +86,7 @@ def login(
         email=user.email,
         display_name=user.display_name,
         csrf_token=user_session.csrf_token,
+        session_token=raw_token if (client_type or "").lower() == "mobile" else None,
         branches=_get_authorized_branches(db, user),
     )
 
