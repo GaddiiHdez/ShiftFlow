@@ -1,0 +1,47 @@
+# Entornos y secretos
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vitest/
+
+# Playwright / E2E
+test-results/
+playwright-report/
+blob-report/
+e2e/node_modules/
+e2e/test-results/
+e2e/playwright-report/
+
+# Capacitor / Android
+frontend/android/.gradle/
+frontend/android/app/build/
+frontend/android/build/
+frontend/android/local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# IDE y SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,922 @@
+{
+  "description": "Synthetic anonymized scenario, no legal or operational certification. All general workers have dough skill for testing only; verify in real deployment. Continuous coverage and exclusive dough duration are proposed assumptions. Historical schedule is not a valid golden output.",
+  "branch": {
+    "name": "Sucursal Demo",
+    "timezone": "America/Mazatlan",
+    "week_start": "2026-11-30"
+  },
+  "policy": {
+    "day_start": 360,
+    "night_start": 1200,
+    "night_threshold_minutes": 210,
+    "limits": {
+      "day": 480,
+      "mixed": 450,
+      "night": 420
+    },
+    "minimum_rest_between_minutes": 480,
+    "review_required": true,
+    "strict_shift_mix_enabled": false
+  },
+  "employees": [
+    {
+      "id": "P01",
+      "display_name": "P01",
+      "area": "PROM",
+      "eligible_areas": [
+        "PROM"
+      ],
+      "contract_minutes": 2760,
+      "contract_workdays": 6,
+      "demo_effective_target_minutes": 2760,
+      "allowed_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skills": []
+    },
+    {
+      "id": "P02",
+      "display_name": "P02",
+      "area": "PROM",
+      "eligible_areas": [
+        "PROM"
+      ],
+      "contract_minutes": 2760,
+      "contract_workdays": 6,
+      "demo_effective_target_minutes": 2760,
+      "allowed_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skills": []
+    },
+    {
+      "id": "P03",
+      "display_name": "P03",
+      "area": "PROM",
+      "eligible_areas": [
+        "PROM"
+      ],
+      "contract_minutes": 2760,
+      "contract_workdays": 6,
+      "demo_effective_target_minutes": 0,
+      "allowed_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skills": []
+    },
+    {
+      "id": "P04",
+      "display_name": "P04",
+      "area": "PROM",
+      "eligible_areas": [
+        "PROM"
+      ],
+      "contract_minutes": 1380,
+      "contract_workdays": 3,
+      "demo_effective_target_minutes": 1380,
+      "allowed_weekdays": [
+        4,
+        5,
+        6
+      ],
+      "skills": []
+    },
+    {
+      "id": "G01",
+      "display_name": "G01",
+      "area": "GEN",
+      "eligible_areas": [
+        "GEN"
+      ],
+      "contract_minutes": 2760,
+      "contract_workdays": 6,
+      "demo_effective_target_minutes": 2760,
+      "allowed_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skills": [
+        "dough"
+      ]
+    },
+    {
+      "id": "G02",
+      "display_name": "G02",
+      "area": "GEN",
+      "eligible_areas": [
+        "GEN"
+      ],
+      "contract_minutes": 2760,
+      "contract_workdays": 6,
+      "demo_effective_target_minutes": 2760,
+      "allowed_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skills": [
+        "dough"
+      ]
+    },
+    {
+      "id": "G03",
+      "display_name": "G03",
+      "area": "GEN",
+      "eligible_areas": [
+        "GEN"
+      ],
+      "contract_minutes": 2760,
+      "contract_workdays": 6,
+      "demo_effective_target_minutes": 2760,
+      "allowed_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skills": [
+        "dough"
+      ]
+    },
+    {
+      "id": "G04",
+      "display_name": "G04",
+      "area": "GEN",
+      "eligible_areas": [
+        "GEN"
+      ],
+      "contract_minutes": 2760,
+      "contract_workdays": 6,
+      "demo_effective_target_minutes": 2760,
+      "allowed_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skills": [
+        "dough"
+      ]
+    },
+    {
+      "id": "G05",
+      "display_name": "G05",
+      "area": "GEN",
+      "eligible_areas": [
+        "GEN"
+      ],
+      "contract_minutes": 2760,
+      "contract_workdays": 6,
+      "demo_effective_target_minutes": 0,
+      "allowed_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skills": [
+        "dough"
+      ]
+    },
+    {
+      "id": "G06",
+      "display_name": "G06",
+      "area": "GEN",
+      "eligible_areas": [
+        "GEN"
+      ],
+      "contract_minutes": 2760,
+      "contract_workdays": 6,
+      "demo_effective_target_minutes": 2760,
+      "allowed_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skills": [
+        "dough"
+      ]
+    },
+    {
+      "id": "G07",
+      "display_name": "G07",
+      "area": "GEN",
+      "eligible_areas": [
+        "GEN"
+      ],
+      "contract_minutes": 1380,
+      "contract_workdays": 3,
+      "demo_effective_target_minutes": 1380,
+      "allowed_weekdays": [
+        4,
+        5,
+        6
+      ],
+      "skills": [
+        "dough"
+      ]
+    },
+    {
+      "id": "G08",
+      "display_name": "G08",
+      "area": "GEN",
+      "eligible_areas": [
+        "GEN"
+      ],
+      "contract_minutes": 1380,
+      "contract_workdays": 3,
+      "demo_effective_target_minutes": 1380,
+      "allowed_weekdays": [
+        4,
+        5,
+        6
+      ],
+      "skills": [
+        "dough"
+      ]
+    },
+    {
+      "id": "G09",
+      "display_name": "G09",
+      "area": "GEN",
+      "eligible_areas": [
+        "GEN"
+      ],
+      "contract_minutes": 1380,
+      "contract_workdays": 3,
+      "demo_effective_target_minutes": 1380,
+      "allowed_weekdays": [
+        4,
+        5,
+        6
+      ],
+      "skills": [
+        "dough"
+      ]
+    },
+    {
+      "id": "Q01",
+      "display_name": "Q01",
+      "area": "QUALITY",
+      "eligible_areas": [
+        "QUALITY"
+      ],
+      "contract_minutes": 2760,
+      "contract_workdays": 6,
+      "demo_effective_target_minutes": 2760,
+      "allowed_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skills": []
+    },
+    {
+      "id": "M01",
+      "display_name": "M01",
+      "area": "MGR",
+      "eligible_areas": [
+        "MGR",
+        "PROM"
+      ],
+      "contract_minutes": 2760,
+      "contract_workdays": 6,
+      "demo_effective_target_minutes": 2760,
+      "allowed_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skills": []
+    },
+    {
+      "id": "M02",
+      "display_name": "M02",
+      "area": "MGR",
+      "eligible_areas": [
+        "MGR",
+        "PROM"
+      ],
+      "contract_minutes": 2760,
+      "contract_workdays": 6,
+      "demo_effective_target_minutes": 2760,
+      "allowed_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skills": []
+    },
+    {
+      "id": "M03",
+      "display_name": "M03",
+      "area": "MGR",
+      "eligible_areas": [
+        "MGR",
+        "PROM"
+      ],
+      "contract_minutes": 2760,
+      "contract_workdays": 6,
+      "demo_effective_target_minutes": 2760,
+      "allowed_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skills": []
+    },
+    {
+      "id": "L01",
+      "display_name": "L01",
+      "area": "CLEAN",
+      "eligible_areas": [
+        "CLEAN"
+      ],
+      "contract_minutes": 2760,
+      "contract_workdays": 6,
+      "demo_effective_target_minutes": 2760,
+      "allowed_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skills": []
+    }
+  ],
+  "shift_templates": [
+    {
+      "id": "T420-900",
+      "start_minute": 420,
+      "end_minute": 900,
+      "break_segments": [],
+      "approved_for_demo": true
+    },
+    {
+      "id": "T480-960",
+      "start_minute": 480,
+      "end_minute": 960,
+      "break_segments": [],
+      "approved_for_demo": true
+    },
+    {
+      "id": "T540-1020",
+      "start_minute": 540,
+      "end_minute": 1020,
+      "break_segments": [],
+      "approved_for_demo": true
+    },
+    {
+      "id": "T600-1080",
+      "start_minute": 600,
+      "end_minute": 1080,
+      "break_segments": [],
+      "approved_for_demo": true
+    },
+    {
+      "id": "T660-1140",
+      "start_minute": 660,
+      "end_minute": 1140,
+      "break_segments": [],
+      "approved_for_demo": true
+    },
+    {
+      "id": "T720-1200",
+      "start_minute": 720,
+      "end_minute": 1200,
+      "break_segments": [],
+      "approved_for_demo": true
+    },
+    {
+      "id": "T780-1230",
+      "start_minute": 780,
+      "end_minute": 1230,
+      "break_segments": [],
+      "approved_for_demo": true
+    },
+    {
+      "id": "T840-1290",
+      "start_minute": 840,
+      "end_minute": 1290,
+      "break_segments": [],
+      "approved_for_demo": true
+    },
+    {
+      "id": "T900-1350",
+      "start_minute": 900,
+      "end_minute": 1350,
+      "break_segments": [],
+      "approved_for_demo": true
+    },
+    {
+      "id": "T930-1380",
+      "start_minute": 930,
+      "end_minute": 1380,
+      "break_segments": [],
+      "approved_for_demo": true
+    },
+    {
+      "id": "T960-1380",
+      "start_minute": 960,
+      "end_minute": 1380,
+      "break_segments": [],
+      "approved_for_demo": true
+    },
+    {
+      "id": "T1020-1440",
+      "start_minute": 1020,
+      "end_minute": 1440,
+      "break_segments": [],
+      "approved_for_demo": true
+    }
+  ],
+  "rules": [
+    {
+      "type": "rest_day",
+      "employee_ids": [
+        "M01"
+      ],
+      "parameters": {
+        "weekday": 4
+      },
+      "priority": "hard"
+    },
+    {
+      "type": "rest_day",
+      "employee_ids": [
+        "M02"
+      ],
+      "parameters": {
+        "weekday": 5
+      },
+      "priority": "hard"
+    },
+    {
+      "type": "rest_day",
+      "employee_ids": [
+        "M03"
+      ],
+      "parameters": {
+        "weekday": 6
+      },
+      "priority": "hard"
+    },
+    {
+      "type": "rest_day",
+      "employee_ids": [
+        "P01"
+      ],
+      "parameters": {
+        "weekday": 3
+      },
+      "priority": "hard"
+    },
+    {
+      "type": "rest_day",
+      "employee_ids": [
+        "G02"
+      ],
+      "parameters": {
+        "weekday": 4
+      },
+      "priority": "hard"
+    },
+    {
+      "type": "rest_day",
+      "employee_ids": [
+        "P02"
+      ],
+      "parameters": {
+        "weekday": 2
+      },
+      "priority": "hard"
+    },
+    {
+      "type": "required_end",
+      "employee_ids": [
+        "M02"
+      ],
+      "parameters": {
+        "weekday": 0,
+        "end_minute": 1380
+      },
+      "priority": "hard"
+    },
+    {
+      "type": "allowed_shift_types",
+      "employee_ids": [
+        "M02"
+      ],
+      "parameters": {
+        "weekday": 1,
+        "types": [
+          "mixed"
+        ]
+      },
+      "priority": "hard"
+    },
+    {
+      "type": "required_work",
+      "employee_ids": [
+        "M02"
+      ],
+      "parameters": {
+        "weekday": 1
+      },
+      "priority": "hard"
+    },
+    {
+      "type": "allowed_shift_types",
+      "employee_ids": [
+        "M02"
+      ],
+      "parameters": {
+        "weekday": 2,
+        "types": [
+          "mixed"
+        ]
+      },
+      "priority": "hard"
+    },
+    {
+      "type": "required_work",
+      "employee_ids": [
+        "M02"
+      ],
+      "parameters": {
+        "weekday": 2
+      },
+      "priority": "hard"
+    },
+    {
+      "type": "required_start",
+      "employee_ids": [
+        "G02"
+      ],
+      "parameters": {
+        "weekday": 3,
+        "start_minute": 480
+      },
+      "priority": "hard"
+    },
+    {
+      "type": "required_start",
+      "employee_ids": [
+        "G09"
+      ],
+      "parameters": {
+        "weekday": 5,
+        "start_minute": 480
+      },
+      "priority": "hard"
+    },
+    {
+      "type": "allowed_shift_types",
+      "employee_ids": [
+        "G09"
+      ],
+      "parameters": {
+        "weekday": 4,
+        "types": [
+          "night"
+        ]
+      },
+      "priority": "hard"
+    },
+    {
+      "type": "required_work",
+      "employee_ids": [
+        "G09"
+      ],
+      "parameters": {
+        "weekday": 4
+      },
+      "priority": "hard"
+    },
+    {
+      "type": "incompatible_pair",
+      "employee_ids": [
+        "G01",
+        "G08"
+      ],
+      "parameters": {},
+      "priority": "hard"
+    },
+    {
+      "type": "incompatible_pair",
+      "employee_ids": [
+        "G04",
+        "M01"
+      ],
+      "parameters": {},
+      "priority": "soft",
+      "weight": 10
+    },
+    {
+      "type": "absence",
+      "employee_ids": [
+        "P03"
+      ],
+      "parameters": {
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "kind": "approved_absence",
+        "effective_target_minutes": 0
+      },
+      "priority": "hard"
+    },
+    {
+      "type": "rest_day",
+      "employee_ids": [
+        "G05"
+      ],
+      "parameters": {
+        "weekday": 0
+      },
+      "priority": "hard"
+    },
+    {
+      "type": "absence",
+      "employee_ids": [
+        "G05"
+      ],
+      "parameters": {
+        "weekdays": [
+          1
+        ],
+        "kind": "special_leave",
+        "effective_target_minutes": 0
+      },
+      "priority": "hard"
+    },
+    {
+      "type": "absence",
+      "employee_ids": [
+        "G05"
+      ],
+      "parameters": {
+        "weekdays": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "kind": "leave",
+        "effective_target_minutes": 0
+      },
+      "priority": "hard"
+    }
+  ],
+  "coverage": [
+    {
+      "weekday": 0,
+      "area": "MGR",
+      "start_minute": 480,
+      "end_minute": 1380,
+      "minimum": 1,
+      "desired": 1
+    },
+    {
+      "weekday": 0,
+      "area": "GEN",
+      "start_minute": 480,
+      "end_minute": 1380,
+      "minimum": 1,
+      "desired": 1
+    },
+    {
+      "weekday": 0,
+      "area": "PROM",
+      "start_minute": 600,
+      "end_minute": 1380,
+      "minimum": 1,
+      "desired": 1
+    },
+    {
+      "weekday": 1,
+      "area": "MGR",
+      "start_minute": 480,
+      "end_minute": 1380,
+      "minimum": 1,
+      "desired": 1
+    },
+    {
+      "weekday": 1,
+      "area": "GEN",
+      "start_minute": 480,
+      "end_minute": 1380,
+      "minimum": 1,
+      "desired": 1
+    },
+    {
+      "weekday": 1,
+      "area": "PROM",
+      "start_minute": 600,
+      "end_minute": 1380,
+      "minimum": 1,
+      "desired": 1
+    },
+    {
+      "weekday": 2,
+      "area": "MGR",
+      "start_minute": 480,
+      "end_minute": 1380,
+      "minimum": 1,
+      "desired": 1
+    },
+    {
+      "weekday": 2,
+      "area": "GEN",
+      "start_minute": 480,
+      "end_minute": 1380,
+      "minimum": 1,
+      "desired": 1
+    },
+    {
+      "weekday": 2,
+      "area": "PROM",
+      "start_minute": 600,
+      "end_minute": 1380,
+      "minimum": 1,
+      "desired": 1
+    },
+    {
+      "weekday": 3,
+      "area": "MGR",
+      "start_minute": 480,
+      "end_minute": 1380,
+      "minimum": 1,
+      "desired": 1
+    },
+    {
+      "weekday": 3,
+      "area": "GEN",
+      "start_minute": 480,
+      "end_minute": 1380,
+      "minimum": 1,
+      "desired": 1
+    },
+    {
+      "weekday": 3,
+      "area": "PROM",
+      "start_minute": 600,
+      "end_minute": 1380,
+      "minimum": 1,
+      "desired": 1
+    },
+    {
+      "weekday": 4,
+      "area": "MGR",
+      "start_minute": 480,
+      "end_minute": 1440,
+      "minimum": 1,
+      "desired": 1
+    },
+    {
+      "weekday": 4,
+      "area": "GEN",
+      "start_minute": 480,
+      "end_minute": 1440,
+      "minimum": 1,
+      "desired": 1
+    },
+    {
+      "weekday": 4,
+      "area": "PROM",
+      "start_minute": 600,
+      "end_minute": 1440,
+      "minimum": 1,
+      "desired": 1
+    },
+    {
+      "weekday": 5,
+      "area": "MGR",
+      "start_minute": 480,
+      "end_minute": 1440,
+      "minimum": 1,
+      "desired": 1
+    },
+    {
+      "weekday": 5,
+      "area": "GEN",
+      "start_minute": 480,
+      "end_minute": 1440,
+      "minimum": 1,
+      "desired": 1
+    },
+    {
+      "weekday": 5,
+      "area": "PROM",
+      "start_minute": 600,
+      "end_minute": 1440,
+      "minimum": 1,
+      "desired": 1
+    },
+    {
+      "weekday": 6,
+      "area": "MGR",
+      "start_minute": 480,
+      "end_minute": 1380,
+      "minimum": 1,
+      "desired": 1
+    },
+    {
+      "weekday": 6,
+      "area": "GEN",
+      "start_minute": 480,
+      "end_minute": 1380,
+      "minimum": 1,
+      "desired": 1
+    },
+    {
+      "weekday": 6,
+      "area": "PROM",
+      "start_minute": 600,
+      "end_minute": 1380,
+      "minimum": 1,
+      "desired": 1
+    }
+  ],
+  "tasks": [
+    {
+      "id": "DOUGH",
+      "name": "Masa",
+      "area": "GEN",
+      "skill": "dough",
+      "required_count_per_day": 1,
+      "required_shift_start": 480,
+      "duration_minutes": 30,
+      "window_start": 480,
+      "window_end": 600,
+      "exclusive": true,
+      "rotation_priority": "soft"
+    }
+  ]
+}

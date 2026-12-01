@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ShiftFlow</string>
+    <string name="title_activity_main">ShiftFlow</string>
+    <string name="package_name">com.shiftflow.app</string>
+    <string name="custom_url_scheme">com.shiftflow.app</string>
+</resources>

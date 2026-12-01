@@ -1,0 +1,888 @@
+{
+  "description": "Historical reference anonymized from V6. Intentionally not validated; must detect conflicts. Week start illustrative.",
+  "week_start": "2026-11-30",
+  "assignments": [
+    {
+      "employee_id": "P01",
+      "weekday": 0,
+      "status": "WORK",
+      "start_minute": 930,
+      "end_minute": 1380,
+      "effective_area": "PROM"
+    },
+    {
+      "employee_id": "P01",
+      "weekday": 1,
+      "status": "WORK",
+      "start_minute": 600,
+      "end_minute": 1080,
+      "effective_area": "PROM"
+    },
+    {
+      "employee_id": "P01",
+      "weekday": 2,
+      "status": "WORK",
+      "start_minute": 930,
+      "end_minute": 1380,
+      "effective_area": "PROM"
+    },
+    {
+      "employee_id": "P01",
+      "weekday": 3,
+      "status": "REST"
+    },
+    {
+      "employee_id": "P01",
+      "weekday": 4,
+      "status": "WORK",
+      "start_minute": 600,
+      "end_minute": 1080,
+      "effective_area": "PROM"
+    },
+    {
+      "employee_id": "P01",
+      "weekday": 5,
+      "status": "WORK",
+      "start_minute": 1020,
+      "end_minute": 1440,
+      "effective_area": "PROM"
+    },
+    {
+      "employee_id": "P01",
+      "weekday": 6,
+      "status": "WORK",
+      "start_minute": 600,
+      "end_minute": 1080,
+      "effective_area": "PROM"
+    },
+    {
+      "employee_id": "P02",
+      "weekday": 0,
+      "status": "WORK",
+      "start_minute": 600,
+      "end_minute": 1080,
+      "effective_area": "PROM"
+    },
+    {
+      "employee_id": "P02",
+      "weekday": 1,
+      "status": "WORK",
+      "start_minute": 930,
+      "end_minute": 1380,
+      "effective_area": "PROM"
+    },
+    {
+      "employee_id": "P02",
+      "weekday": 2,
+      "status": "REST"
+    },
+    {
+      "employee_id": "P02",
+      "weekday": 3,
+      "status": "WORK",
+      "start_minute": 960,
+      "end_minute": 1380,
+      "effective_area": "PROM"
+    },
+    {
+      "employee_id": "P02",
+      "weekday": 4,
+      "status": "WORK",
+      "start_minute": 600,
+      "end_minute": 1080,
+      "effective_area": "PROM"
+    },
+    {
+      "employee_id": "P02",
+      "weekday": 5,
+      "status": "WORK",
+      "start_minute": 600,
+      "end_minute": 1080,
+      "effective_area": "PROM"
+    },
+    {
+      "employee_id": "P02",
+      "weekday": 6,
+      "status": "WORK",
+      "start_minute": 930,
+      "end_minute": 1380,
+      "effective_area": "PROM"
+    },
+    {
+      "employee_id": "P03",
+      "weekday": 0,
+      "status": "APPROVED_ABSENCE"
+    },
+    {
+      "employee_id": "P03",
+      "weekday": 1,
+      "status": "APPROVED_ABSENCE"
+    },
+    {
+      "employee_id": "P03",
+      "weekday": 2,
+      "status": "APPROVED_ABSENCE"
+    },
+    {
+      "employee_id": "P03",
+      "weekday": 3,
+      "status": "APPROVED_ABSENCE"
+    },
+    {
+      "employee_id": "P03",
+      "weekday": 4,
+      "status": "APPROVED_ABSENCE"
+    },
+    {
+      "employee_id": "P03",
+      "weekday": 5,
+      "status": "APPROVED_ABSENCE"
+    },
+    {
+      "employee_id": "P03",
+      "weekday": 6,
+      "status": "APPROVED_ABSENCE"
+    },
+    {
+      "employee_id": "P04",
+      "weekday": 0,
+      "status": "NOT_SCHEDULED"
+    },
+    {
+      "employee_id": "P04",
+      "weekday": 1,
+      "status": "NOT_SCHEDULED"
+    },
+    {
+      "employee_id": "P04",
+      "weekday": 2,
+      "status": "NOT_SCHEDULED"
+    },
+    {
+      "employee_id": "P04",
+      "weekday": 3,
+      "status": "NOT_SCHEDULED"
+    },
+    {
+      "employee_id": "P04",
+      "weekday": 4,
+      "status": "WORK",
+      "start_minute": 1020,
+      "end_minute": 1440,
+      "effective_area": "PROM"
+    },
+    {
+      "employee_id": "P04",
+      "weekday": 5,
+      "status": "WORK",
+      "start_minute": 600,
+      "end_minute": 1080,
+      "effective_area": "PROM"
+    },
+    {
+      "employee_id": "P04",
+      "weekday": 6,
+      "status": "WORK",
+      "start_minute": 600,
+      "end_minute": 1080,
+      "effective_area": "PROM"
+    },
+    {
+      "employee_id": "G01",
+      "weekday": 0,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G01",
+      "weekday": 1,
+      "status": "WORK",
+      "start_minute": 780,
+      "end_minute": 1230,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G01",
+      "weekday": 2,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G01",
+      "weekday": 3,
+      "status": "WORK",
+      "start_minute": 780,
+      "end_minute": 1230,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G01",
+      "weekday": 4,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G01",
+      "weekday": 5,
+      "status": "REST"
+    },
+    {
+      "employee_id": "G01",
+      "weekday": 6,
+      "status": "WORK",
+      "start_minute": 960,
+      "end_minute": 1380,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G02",
+      "weekday": 0,
+      "status": "WORK",
+      "start_minute": 780,
+      "end_minute": 1230,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G02",
+      "weekday": 1,
+      "status": "WORK",
+      "start_minute": 930,
+      "end_minute": 1380,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G02",
+      "weekday": 2,
+      "status": "WORK",
+      "start_minute": 780,
+      "end_minute": 1230,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G02",
+      "weekday": 3,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G02",
+      "weekday": 4,
+      "status": "REST"
+    },
+    {
+      "employee_id": "G02",
+      "weekday": 5,
+      "status": "WORK",
+      "start_minute": 780,
+      "end_minute": 1230,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G02",
+      "weekday": 6,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G03",
+      "weekday": 0,
+      "status": "WORK",
+      "start_minute": 780,
+      "end_minute": 1230,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G03",
+      "weekday": 1,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G03",
+      "weekday": 2,
+      "status": "REST"
+    },
+    {
+      "employee_id": "G03",
+      "weekday": 3,
+      "status": "WORK",
+      "start_minute": 960,
+      "end_minute": 1380,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G03",
+      "weekday": 4,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G03",
+      "weekday": 5,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G03",
+      "weekday": 6,
+      "status": "WORK",
+      "start_minute": 780,
+      "end_minute": 1230,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G04",
+      "weekday": 0,
+      "status": "WORK",
+      "start_minute": 930,
+      "end_minute": 1380,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G04",
+      "weekday": 1,
+      "status": "WORK",
+      "start_minute": 930,
+      "end_minute": 1380,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G04",
+      "weekday": 2,
+      "status": "REST"
+    },
+    {
+      "employee_id": "G04",
+      "weekday": 3,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G04",
+      "weekday": 4,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G04",
+      "weekday": 5,
+      "status": "WORK",
+      "start_minute": 1020,
+      "end_minute": 1440,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G04",
+      "weekday": 6,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G05",
+      "weekday": 0,
+      "status": "REST"
+    },
+    {
+      "employee_id": "G05",
+      "weekday": 1,
+      "status": "SPECIAL_LEAVE"
+    },
+    {
+      "employee_id": "G05",
+      "weekday": 2,
+      "status": "LEAVE"
+    },
+    {
+      "employee_id": "G05",
+      "weekday": 3,
+      "status": "LEAVE"
+    },
+    {
+      "employee_id": "G05",
+      "weekday": 4,
+      "status": "LEAVE"
+    },
+    {
+      "employee_id": "G05",
+      "weekday": 5,
+      "status": "LEAVE"
+    },
+    {
+      "employee_id": "G05",
+      "weekday": 6,
+      "status": "LEAVE"
+    },
+    {
+      "employee_id": "G06",
+      "weekday": 0,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G06",
+      "weekday": 1,
+      "status": "REST"
+    },
+    {
+      "employee_id": "G06",
+      "weekday": 2,
+      "status": "WORK",
+      "start_minute": 960,
+      "end_minute": 1380,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G06",
+      "weekday": 3,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G06",
+      "weekday": 4,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G06",
+      "weekday": 5,
+      "status": "WORK",
+      "start_minute": 1020,
+      "end_minute": 1440,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G06",
+      "weekday": 6,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G07",
+      "weekday": 0,
+      "status": "NOT_SCHEDULED"
+    },
+    {
+      "employee_id": "G07",
+      "weekday": 1,
+      "status": "NOT_SCHEDULED"
+    },
+    {
+      "employee_id": "G07",
+      "weekday": 2,
+      "status": "NOT_SCHEDULED"
+    },
+    {
+      "employee_id": "G07",
+      "weekday": 3,
+      "status": "NOT_SCHEDULED"
+    },
+    {
+      "employee_id": "G07",
+      "weekday": 4,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G07",
+      "weekday": 5,
+      "status": "WORK",
+      "start_minute": 780,
+      "end_minute": 1230,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G07",
+      "weekday": 6,
+      "status": "WORK",
+      "start_minute": 780,
+      "end_minute": 1230,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G08",
+      "weekday": 0,
+      "status": "NOT_SCHEDULED"
+    },
+    {
+      "employee_id": "G08",
+      "weekday": 1,
+      "status": "NOT_SCHEDULED"
+    },
+    {
+      "employee_id": "G08",
+      "weekday": 2,
+      "status": "NOT_SCHEDULED"
+    },
+    {
+      "employee_id": "G08",
+      "weekday": 3,
+      "status": "NOT_SCHEDULED"
+    },
+    {
+      "employee_id": "G08",
+      "weekday": 4,
+      "status": "WORK",
+      "start_minute": 1020,
+      "end_minute": 1440,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G08",
+      "weekday": 5,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G08",
+      "weekday": 6,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G09",
+      "weekday": 0,
+      "status": "NOT_SCHEDULED"
+    },
+    {
+      "employee_id": "G09",
+      "weekday": 1,
+      "status": "NOT_SCHEDULED"
+    },
+    {
+      "employee_id": "G09",
+      "weekday": 2,
+      "status": "NOT_SCHEDULED"
+    },
+    {
+      "employee_id": "G09",
+      "weekday": 3,
+      "status": "NOT_SCHEDULED"
+    },
+    {
+      "employee_id": "G09",
+      "weekday": 4,
+      "status": "WORK",
+      "start_minute": 1020,
+      "end_minute": 1440,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G09",
+      "weekday": 5,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "G09",
+      "weekday": 6,
+      "status": "WORK",
+      "start_minute": 600,
+      "end_minute": 1080,
+      "effective_area": "GEN"
+    },
+    {
+      "employee_id": "Q01",
+      "weekday": 0,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "QUALITY"
+    },
+    {
+      "employee_id": "Q01",
+      "weekday": 1,
+      "status": "WORK",
+      "start_minute": 780,
+      "end_minute": 1230,
+      "effective_area": "QUALITY"
+    },
+    {
+      "employee_id": "Q01",
+      "weekday": 2,
+      "status": "WORK",
+      "start_minute": 780,
+      "end_minute": 1230,
+      "effective_area": "QUALITY"
+    },
+    {
+      "employee_id": "Q01",
+      "weekday": 3,
+      "status": "REST"
+    },
+    {
+      "employee_id": "Q01",
+      "weekday": 4,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "QUALITY"
+    },
+    {
+      "employee_id": "Q01",
+      "weekday": 5,
+      "status": "WORK",
+      "start_minute": 780,
+      "end_minute": 1230,
+      "effective_area": "QUALITY"
+    },
+    {
+      "employee_id": "Q01",
+      "weekday": 6,
+      "status": "WORK",
+      "start_minute": 780,
+      "end_minute": 1230,
+      "effective_area": "QUALITY"
+    },
+    {
+      "employee_id": "M01",
+      "weekday": 0,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "MGR"
+    },
+    {
+      "employee_id": "M01",
+      "weekday": 1,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "MGR"
+    },
+    {
+      "employee_id": "M01",
+      "weekday": 2,
+      "status": "WORK",
+      "start_minute": 600,
+      "end_minute": 1080,
+      "effective_area": "PROM"
+    },
+    {
+      "employee_id": "M01",
+      "weekday": 3,
+      "status": "WORK",
+      "start_minute": 960,
+      "end_minute": 1380,
+      "effective_area": "MGR"
+    },
+    {
+      "employee_id": "M01",
+      "weekday": 4,
+      "status": "REST"
+    },
+    {
+      "employee_id": "M01",
+      "weekday": 5,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "MGR"
+    },
+    {
+      "employee_id": "M01",
+      "weekday": 6,
+      "status": "WORK",
+      "start_minute": 960,
+      "end_minute": 1380,
+      "effective_area": "MGR"
+    },
+    {
+      "employee_id": "M02",
+      "weekday": 0,
+      "status": "WORK",
+      "start_minute": 960,
+      "end_minute": 1380,
+      "effective_area": "MGR"
+    },
+    {
+      "employee_id": "M02",
+      "weekday": 1,
+      "status": "WORK",
+      "start_minute": 930,
+      "end_minute": 1380,
+      "effective_area": "MGR"
+    },
+    {
+      "employee_id": "M02",
+      "weekday": 2,
+      "status": "WORK",
+      "start_minute": 930,
+      "end_minute": 1380,
+      "effective_area": "MGR"
+    },
+    {
+      "employee_id": "M02",
+      "weekday": 3,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "MGR"
+    },
+    {
+      "employee_id": "M02",
+      "weekday": 4,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "MGR"
+    },
+    {
+      "employee_id": "M02",
+      "weekday": 5,
+      "status": "REST"
+    },
+    {
+      "employee_id": "M02",
+      "weekday": 6,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "MGR"
+    },
+    {
+      "employee_id": "M03",
+      "weekday": 0,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "MGR"
+    },
+    {
+      "employee_id": "M03",
+      "weekday": 1,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "MGR"
+    },
+    {
+      "employee_id": "M03",
+      "weekday": 2,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "MGR"
+    },
+    {
+      "employee_id": "M03",
+      "weekday": 3,
+      "status": "WORK",
+      "start_minute": 600,
+      "end_minute": 1080,
+      "effective_area": "PROM"
+    },
+    {
+      "employee_id": "M03",
+      "weekday": 4,
+      "status": "WORK",
+      "start_minute": 1020,
+      "end_minute": 1440,
+      "effective_area": "MGR"
+    },
+    {
+      "employee_id": "M03",
+      "weekday": 5,
+      "status": "WORK",
+      "start_minute": 1020,
+      "end_minute": 1440,
+      "effective_area": "MGR"
+    },
+    {
+      "employee_id": "M03",
+      "weekday": 6,
+      "status": "REST"
+    },
+    {
+      "employee_id": "L01",
+      "weekday": 0,
+      "status": "WORK",
+      "start_minute": 780,
+      "end_minute": 1230,
+      "effective_area": "CLEAN"
+    },
+    {
+      "employee_id": "L01",
+      "weekday": 1,
+      "status": "WORK",
+      "start_minute": 780,
+      "end_minute": 1230,
+      "effective_area": "CLEAN"
+    },
+    {
+      "employee_id": "L01",
+      "weekday": 2,
+      "status": "REST"
+    },
+    {
+      "employee_id": "L01",
+      "weekday": 3,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "CLEAN"
+    },
+    {
+      "employee_id": "L01",
+      "weekday": 4,
+      "status": "WORK",
+      "start_minute": 780,
+      "end_minute": 1230,
+      "effective_area": "CLEAN"
+    },
+    {
+      "employee_id": "L01",
+      "weekday": 5,
+      "status": "WORK",
+      "start_minute": 780,
+      "end_minute": 1230,
+      "effective_area": "CLEAN"
+    },
+    {
+      "employee_id": "L01",
+      "weekday": 6,
+      "status": "WORK",
+      "start_minute": 480,
+      "end_minute": 960,
+      "effective_area": "CLEAN"
+    }
+  ]
+}
