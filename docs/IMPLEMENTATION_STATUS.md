@@ -15,6 +15,7 @@ Estado inicial: solo especificaciones; ninguna aplicación implementada ni prueb
 - **2026-12-01 (Fase 1):** Puerto PostgreSQL del host ajustado a `5433` en `compose.yaml` y `.env.example`. Validación de correo en `LoginRequest` permite dominios locales/intranet (`.local`).
 - **2026-12-01 (Fase 2):** `ruff format` aplica ancho de 100 columnas; `E501`/`B008` ignorados en `ruff check` para mensajes en español y `Depends(...)`. `auto_process` en `/generate` soporta despacho asíncrono y pruebas deterministas.
 - **2026-12-01 (Fase 3):** `POST /schedules/{id}/publish` marca primero como `superseded` las versiones publicadas previas antes de promover el nuevo horario dentro de la misma transacción, garantizando el índice único parcial `uq_schedule_one_published_per_week`.
+- **2026-12-01 (Railway):** Normalización de `DATABASE_URL` (`postgres://` / `postgresql://` -> `postgresql+psycopg://`) en `app/config.py`, `backend/start.sh` con `alembic upgrade head` + `$PORT` + `--proxy-headers`, `backend/railway.toml` y `app/db/bootstrap.py` para inicialización segura en producción.
 
 ## Bloqueos y riesgos
 - **PowerShell `ExecutionPolicy`:** `npm` (vía `npm.ps1`) está bloqueado en PowerShell; usar `npm.cmd` y `npx.cmd`.

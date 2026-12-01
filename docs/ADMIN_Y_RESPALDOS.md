@@ -45,3 +45,27 @@ Ejecuta siempre `alembic upgrade head` tras restaurar o actualizar versión.
 - **Sin turno partido diario:** El modelo actual admite máximo una asignación `WORK` por colaborador y fecha.
 - **Sin nómina ni biométrico:** Las horas justificadas y objetivos efectivos sirven exclusivamente para planificación operativa y no calculan salarios, primas dominicales ni horas extra legales.
 - **Limitador de login en memoria:** Para despliegue multi-réplica en producción futura, mover `LoginRateLimiter` a un almacenamiento compartido (Redis o tabla en PostgreSQL).
+
+## 5. Despliegue del Backend en Railway
+El repositorio incluye [backend/railway.toml](../backend/railway.toml), [backend/start.sh](../backend/start.sh), [backend/Dockerfile](../backend/Dockerfile) y normalización automática de `DATABASE_URL` (`postgres://` / `postgresql://` → `postgresql+psycopg://`).
+
+1. **Crear proyecto en Railway:** conecta el repositorio `https://github.com/GaddiiHdez/ShiftFlow`.
+2. **Base de datos PostgreSQL:** agrega un servicio **PostgreSQL** en Railway.
+3. **Servicio Backend:**
+   - En *Settings → Root Directory*, establece **`backend`** (Railway detectará automáticamente `backend/railway.toml` y `backend/Dockerfile`).
+   - En *Variables*, configura:
+     - `DATABASE_URL=${{Postgres.DATABASE_URL}}`
+     - `APP_ENV=production`
+     - `APP_SECRET_KEY=<cadena-aleatoria-32+-caracteres>`
+     - `SESSION_COOKIE_SECURE=true`
+     - `CORS_ORIGINS=http://localhost,https://localhost,capacitor://localhost` (agrega aquí tu dominio web si despliegas frontend web).
+   - Al arrancar, `/app/start.sh` ejecuta automáticamente `alembic upgrade head` y levanta `uvicorn` en el puerto dinámico `$PORT` con `--proxy-headers`.
+   - El *healthcheck* verifica `/api/v1/health/ready`.
+4. **Inicializar la primera organización y administrador (una sola vez):**
+   Desde Railway CLI (`railway run`) o Shell del contenedor con `BOOTSTRAP_ADMIN_EMAIL` y `BOOTSTRAP_ADMIN_PASSWORD` definidos:
+   ```bash
+   python -m app.db.bootstrap
+   ```
+5. **Conectar la App Android (APK):**
+   - Sin recompilar: en la pantalla de Login toca **Configurar servidor Wi-Fi** y escribe `https://<tu-servicio>.up.railway.app/api/v1`.
+   - O compila el APK definitivo pasando `VITE_API_BASE_URL=https://<tu-servicio>.up.railway.app/api/v1` antes de `npm.cmd run build && npx.cmd cap sync android`.
