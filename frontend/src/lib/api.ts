@@ -17,29 +17,42 @@ export function isNativeMobile(): boolean {
   }
 }
 
+export function normalizeApiBaseUrl(rawUrl: string): string {
+  const cleaned = rawUrl.trim().replace(/\/+$/, '');
+  if (!cleaned) return '';
+  return cleaned.endsWith('/api/v1') ? cleaned : `${cleaned}/api/v1`;
+}
+
 export function getApiBaseUrl(): string {
   try {
     const custom = localStorage.getItem(API_URL_STORAGE_KEY);
     if (custom && custom.trim()) {
-      return custom.trim().replace(/\/+$/, '');
+      return normalizeApiBaseUrl(custom);
     }
   } catch {
     // ignorar si localStorage no está disponible
   }
-  return DEFAULT_API_BASE_URL;
+  return normalizeApiBaseUrl(DEFAULT_API_BASE_URL);
 }
 
 export function setApiBaseUrl(url: string): void {
   try {
-    const cleaned = url.trim().replace(/\/+$/, '');
-    if (cleaned) {
-      localStorage.setItem(API_URL_STORAGE_KEY, cleaned);
+    const normalized = normalizeApiBaseUrl(url);
+    if (normalized) {
+      localStorage.setItem(API_URL_STORAGE_KEY, normalized);
     } else {
       localStorage.removeItem(API_URL_STORAGE_KEY);
     }
   } catch {
     // ignorar
   }
+}
+
+export async function checkServerHealth(rawUrl: string): Promise<boolean> {
+  const base = normalizeApiBaseUrl(rawUrl);
+  if (!base) return false;
+  const response = await fetch(`${base}/health/live`);
+  return response.ok;
 }
 
 export function setCsrfToken(token: string | null): void {

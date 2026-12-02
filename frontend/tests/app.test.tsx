@@ -1,8 +1,17 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '@/app/App';
+import { normalizeApiBaseUrl } from '@/lib/api';
 
 describe('App Fase 1 Mobile-First', () => {
+  it('normaliza URLs de Railway agregando /api/v1 automáticamente', () => {
+    expect(normalizeApiBaseUrl('https://shiftflow.up.railway.app/')).toBe(
+      'https://shiftflow.up.railway.app/api/v1',
+    );
+    expect(normalizeApiBaseUrl('https://shiftflow.up.railway.app/api/v1')).toBe(
+      'https://shiftflow.up.railway.app/api/v1',
+    );
+  });
   afterEach(() => {
     vi.restoreAllMocks();
   });
