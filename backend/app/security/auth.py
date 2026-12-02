@@ -37,6 +37,12 @@ class BranchAccessContext:
     role: str
 
 
+@dataclass(frozen=True)
+class OrganizationAdminContext:
+    user: User
+    organization_id: uuid.UUID
+
+
 def hash_session_token(raw_token: str) -> str:
     return hashlib.sha256(raw_token.encode("utf-8")).hexdigest()
 
@@ -184,3 +190,28 @@ def require_branch_access(min_role: str = "reader"):
         return BranchAccessContext(user=auth.user, branch=branch, role=role)
 
     return _dependency
+
+
+def get_superadmin_membership(db: Session, user_id: uuid.UUID) -> Membership | None:
+    """Devuelve la membresía global de administrador de organización si existe."""
+    return db.scalar(
+        select(Membership).where(
+            Membership.user_id == user_id,
+            Membership.branch_id.is_(None),
+            Membership.role == "admin",
+        )
+    )
+
+
+def require_superadmin(
+    db: Session = Depends(get_db),
+    auth: AuthContext = Depends(verify_csrf),
+) -> OrganizationAdminContext:
+    """Exige rol superadmin (administrador global de organización) y CSRF válido."""
+    membership = get_superadmin_membership(db, auth.user.id)
+    if membership is None:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Se requiere rol de superadmin para esta operación.",
+        )
+    return OrganizationAdminContext(user=auth.user, organization_id=membership.organization_id)

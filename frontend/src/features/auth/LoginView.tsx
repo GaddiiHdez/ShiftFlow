@@ -1,65 +1,18 @@
 import { useState, type FormEvent } from 'react';
-import {
-  CalendarClock,
-  CheckCircle2,
-  Loader2,
-  Lock,
-  Mail,
-  Server,
-} from 'lucide-react';
+import { CalendarClock, Loader2, Lock, Mail } from 'lucide-react';
 import { useAuth } from '@/app/AuthContext';
-import {
-  ApiError,
-  checkServerHealth,
-  getApiBaseUrl,
-  normalizeApiBaseUrl,
-  setApiBaseUrl,
-} from '@/lib/api';
+import { ApiError } from '@/lib/api';
 
 export function LoginView() {
   const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [serverOpen, setServerOpen] = useState(false);
-  const [serverUrl, setServerUrl] = useState(() => getApiBaseUrl());
-  const [checkingServer, setCheckingServer] = useState(false);
-  const [serverStatus, setServerStatus] = useState<{
-    ok: boolean;
-    text: string;
-  } | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  async function handleTestServer() {
-    setCheckingServer(true);
-    setServerStatus(null);
-    const normalized = normalizeApiBaseUrl(serverUrl);
-    setServerUrl(normalized);
-    setApiBaseUrl(normalized);
-    try {
-      const ok = await checkServerHealth(normalized);
-      setServerStatus({
-        ok,
-        text: ok
-          ? `Conectado a ${normalized}`
-          : 'El servidor respondió con error.',
-      });
-    } catch {
-      setServerStatus({
-        ok: false,
-        text: `No se pudo alcanzar ${normalized || 'el servidor'}.`,
-      });
-    } finally {
-      setCheckingServer(false);
-    }
-  }
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
     setError(null);
-    const normalized = normalizeApiBaseUrl(serverUrl);
-    setServerUrl(normalized);
-    setApiBaseUrl(normalized);
     setSubmitting(true);
     try {
       await login(email.trim(), password);
@@ -68,7 +21,7 @@ export function LoginView() {
         setError(err.detail);
       } else {
         setError(
-          `No se pudo conectar con el servidor (${getApiBaseUrl()}). Verifica tu conexión y la URL del servidor.`,
+          'No se pudo conectar con el servidor. Verifica tu conexión a internet e intenta nuevamente.',
         );
       }
     } finally {
@@ -111,7 +64,7 @@ export function LoginView() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="gerente@shiftflow.local"
+                placeholder="correo@empresa.com"
                 className="w-full rounded-xl border border-[#E2E8F0] bg-white pl-9 pr-3 py-2.5 text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
               />
             </div>
@@ -140,57 +93,6 @@ export function LoginView() {
                 className="w-full rounded-xl border border-[#E2E8F0] bg-white pl-9 pr-3 py-2.5 text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
               />
             </div>
-          </div>
-
-          <div>
-            <button
-              type="button"
-              onClick={() => setServerOpen((v) => !v)}
-              className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500 hover:text-[#4F46E5]"
-            >
-              <Server className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{serverOpen ? 'Ocultar servidor' : 'Configurar servidor'}</span>
-            </button>
-            {serverOpen && (
-              <div className="mt-2 space-y-2">
-                <label
-                  htmlFor="login-server"
-                  className="block text-[11px] font-medium text-slate-600"
-                >
-                  URL del servidor Railway o local
-                </label>
-                <div className="flex gap-1.5">
-                  <input
-                    id="login-server"
-                    type="url"
-                    value={serverUrl}
-                    onChange={(e) => setServerUrl(e.target.value)}
-                    placeholder="https://tu-app.up.railway.app"
-                    className="flex-1 min-w-0 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs font-mono text-[#0F172A]"
-                  />
-                  <button
-                    type="button"
-                    disabled={checkingServer}
-                    onClick={() => void handleTestServer()}
-                    className="rounded-xl border border-[#E2E8F0] bg-white px-2.5 py-2 text-[11px] font-medium text-slate-700 hover:bg-slate-50 shrink-0"
-                  >
-                    {checkingServer ? 'Probando...' : 'Probar'}
-                  </button>
-                </div>
-                {serverStatus && (
-                  <p
-                    className={`flex items-center gap-1 text-[11px] ${
-                      serverStatus.ok ? 'text-emerald-700' : 'text-red-600'
-                    }`}
-                  >
-                    {serverStatus.ok && (
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    )}
-                    <span>{serverStatus.text}</span>
-                  </p>
-                )}
-              </div>
-            )}
           </div>
 
           {error && (

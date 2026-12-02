@@ -15,7 +15,45 @@ export interface AuthUser {
   display_name: string;
   csrf_token: string;
   session_token?: string | null;
+  is_superadmin?: boolean;
+  organization_id?: string | null;
+  organization_name?: string | null;
+  organization_subtitle?: string | null;
+  organization_brand_color?: string;
   branches: AuthorizedBranch[];
+}
+
+export interface OrganizationInfo {
+  id: string;
+  name: string;
+  subtitle: string | null;
+  brand_color: string;
+}
+
+export interface BranchItem {
+  id: string;
+  organization_id: string;
+  name: string;
+  timezone: string;
+  locale: string;
+  active: boolean;
+  role: BranchRole | null;
+}
+
+export interface AdminUserMembership {
+  id: string;
+  branch_id: string | null;
+  branch_name: string | null;
+  role: BranchRole;
+}
+
+export interface AdminUser {
+  id: string;
+  email: string;
+  display_name: string;
+  active: boolean;
+  is_superadmin: boolean;
+  memberships: AdminUserMembership[];
 }
 
 export interface Area {

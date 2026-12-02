@@ -19,8 +19,8 @@ def run_bootstrap(
     timezone_name: str = "America/Mazatlan",
 ) -> dict[str, str]:
     """Inicializa organización, sucursal base y administrador de forma idempotente en producción."""
-    if len(admin_password) < 12:
-        raise ValueError("BOOTSTRAP_ADMIN_PASSWORD debe tener al menos 12 caracteres.")
+    if len(admin_password) < 8:
+        raise ValueError("BOOTSTRAP_ADMIN_PASSWORD debe tener al menos 8 caracteres.")
 
     normalized_email = admin_email.strip().lower()
     org = db.scalar(select(Organization).where(Organization.name == org_name))

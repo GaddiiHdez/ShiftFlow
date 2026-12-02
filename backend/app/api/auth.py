@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.db.models import Branch, Membership, User
+from app.db.models import Branch, Membership, Organization, User
 from app.db.session import get_db
 from app.schemas.auth import AuthorizedBranchSummary, AuthUserResponse, LoginRequest
 from app.security.auth import (
@@ -12,6 +12,7 @@ from app.security.auth import (
     clear_auth_cookies,
     create_user_session,
     get_auth_context,
+    get_superadmin_membership,
     resolve_branch_role,
     set_auth_cookies,
     verify_csrf,
@@ -50,6 +51,33 @@ def _get_authorized_branches(db: Session, user: User) -> list[AuthorizedBranchSu
     return summaries
 
 
+def _build_auth_user_response(
+    db: Session,
+    *,
+    user: User,
+    csrf_token: str,
+    session_token: str | None = None,
+) -> AuthUserResponse:
+    superadmin_membership = get_superadmin_membership(db, user.id)
+    org_id = superadmin_membership.organization_id if superadmin_membership else None
+    if org_id is None:
+        org_id = db.scalar(select(Membership.organization_id).where(Membership.user_id == user.id))
+    org = db.get(Organization, org_id) if org_id is not None else None
+    return AuthUserResponse(
+        id=user.id,
+        email=user.email,
+        display_name=user.display_name,
+        csrf_token=csrf_token,
+        session_token=session_token,
+        is_superadmin=superadmin_membership is not None,
+        organization_id=org.id if org else None,
+        organization_name=org.name if org else None,
+        organization_subtitle=org.subtitle if org else None,
+        organization_brand_color=org.brand_color if org else "#4F46E5",
+        branches=_get_authorized_branches(db, user),
+    )
+
+
 @router.post("/login", response_model=AuthUserResponse)
 def login(
     payload: LoginRequest,
@@ -81,13 +109,11 @@ def login(
     raw_token, user_session = create_user_session(db, user)
     set_auth_cookies(response, raw_token, user_session.csrf_token)
 
-    return AuthUserResponse(
-        id=user.id,
-        email=user.email,
-        display_name=user.display_name,
+    return _build_auth_user_response(
+        db,
+        user=user,
         csrf_token=user_session.csrf_token,
         session_token=raw_token if (client_type or "").lower() == "mobile" else None,
-        branches=_get_authorized_branches(db, user),
     )
 
 
@@ -111,10 +137,8 @@ def me(
     auth: AuthContext = Depends(get_auth_context),
 ) -> AuthUserResponse:
     """Devuelve el usuario autenticado, su token CSRF y sus sucursales autorizadas."""
-    return AuthUserResponse(
-        id=auth.user.id,
-        email=auth.user.email,
-        display_name=auth.user.display_name,
+    return _build_auth_user_response(
+        db,
+        user=auth.user,
         csrf_token=auth.session.csrf_token,
-        branches=_get_authorized_branches(db, auth.user),
     )

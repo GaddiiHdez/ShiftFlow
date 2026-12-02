@@ -91,11 +91,22 @@ function AuthenticatedShell() {
     <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col md:flex-row">
       {/* Barra lateral en escritorio */}
       <aside className="hidden md:flex md:w-64 md:flex-col border-r border-[#E2E8F0] bg-white">
-        <div className="px-5 py-4 border-b border-[#E2E8F0]">
-          <span className="text-lg font-semibold tracking-tight text-[#0F172A]">
-            ShiftFlow
-          </span>
-          <p className="text-xs text-slate-500">Planificación laboral</p>
+        <div className="px-5 py-4 border-b border-[#E2E8F0] flex items-center gap-2.5">
+          <span
+            className="h-3 w-3 rounded-full shrink-0"
+            style={{
+              backgroundColor: user.organization_brand_color || '#4F46E5',
+            }}
+            aria-hidden="true"
+          />
+          <div className="min-w-0">
+            <span className="block text-base font-semibold tracking-tight text-[#0F172A] truncate">
+              {user.organization_name || 'ShiftFlow'}
+            </span>
+            <p className="text-xs text-slate-500 truncate">
+              {user.organization_subtitle || 'Planificación laboral'}
+            </p>
+          </div>
         </div>
         <nav aria-label="Navegación principal" className="flex-1 p-3 space-y-1 overflow-y-auto">
           {allItems.map((item) => {
@@ -152,7 +163,11 @@ function AuthenticatedShell() {
                 {currentItem.label}
               </h1>
               <p className="text-[11px] text-slate-500 truncate">
-                {selectedBranch ? selectedBranch.role : 'Sin sucursal'}
+                {user.is_superadmin
+                  ? 'superadmin'
+                  : selectedBranch
+                    ? selectedBranch.role
+                    : 'Sin sucursal'}
               </p>
             </div>
           </div>
@@ -193,9 +208,14 @@ function AuthenticatedShell() {
             />
             <div className="relative z-50 w-72 max-w-[85vw] bg-white h-full border-r border-[#E2E8F0] flex flex-col p-4">
               <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
-                <div>
-                  <span className="text-base font-semibold">ShiftFlow</span>
-                  <p className="text-xs text-slate-500">{user.display_name}</p>
+                <div className="min-w-0">
+                  <span className="text-base font-semibold truncate block">
+                    {user.organization_name || 'ShiftFlow'}
+                  </span>
+                  <p className="text-xs text-slate-500 truncate">
+                    {user.display_name}
+                    {user.is_superadmin ? ' · Superadmin' : ''}
+                  </p>
                 </div>
                 <button
                   type="button"
@@ -247,11 +267,14 @@ function AuthenticatedShell() {
         )}
 
         <main className="flex-1 p-4 pb-24 md:p-6">
-          {!selectedBranch ? (
+          {!selectedBranch &&
+          !(activeTab === 'configuracion' && user.is_superadmin) ? (
             <div className="rounded-xl border border-[#E2E8F0] bg-white p-6 text-sm text-slate-600">
               Tu cuenta aún no tiene sucursales asignadas.
             </div>
-          ) : activeTab === 'inicio' ? (
+          ) : activeTab === 'configuracion' ? (
+            <SettingsView branch={selectedBranch} />
+          ) : !selectedBranch ? null : activeTab === 'inicio' ? (
             <DashboardView
               branch={selectedBranch}
               onNavigate={(tab) => setActiveTab(tab)}
@@ -270,10 +293,8 @@ function AuthenticatedShell() {
             <AbsencesView branch={selectedBranch} />
           ) : activeTab === 'actividades' ? (
             <TasksView branch={selectedBranch} />
-          ) : activeTab === 'historial' ? (
-            <HistoryView branch={selectedBranch} />
           ) : (
-            <SettingsView branch={selectedBranch} />
+            <HistoryView branch={selectedBranch} />
           )}
         </main>
 

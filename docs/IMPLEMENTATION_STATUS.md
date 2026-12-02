@@ -16,6 +16,7 @@ Estado inicial: solo especificaciones; ninguna aplicación implementada ni prueb
 - **2026-12-01 (Fase 2):** `ruff format` aplica ancho de 100 columnas; `E501`/`B008` ignorados en `ruff check` para mensajes en español y `Depends(...)`. `auto_process` en `/generate` soporta despacho asíncrono y pruebas deterministas.
 - **2026-12-01 (Fase 3):** `POST /schedules/{id}/publish` marca primero como `superseded` las versiones publicadas previas antes de promover el nuevo horario dentro de la misma transacción, garantizando el índice único parcial `uq_schedule_one_published_per_week`.
 - **2026-12-01 (Railway):** Normalización de `DATABASE_URL` (`postgres://` / `postgresql://` -> `postgresql+psycopg://`) en `app/config.py`, `backend/start.sh` con `alembic upgrade head` + `$PORT` + `--proxy-headers`, `backend/railway.toml` y `app/db/bootstrap.py` para inicialización segura en producción.
+- **2026-12-01 (Superadmin y personalización):** Migración `0003_organization_customization` (`organizations.subtitle`, `organizations.brand_color`), endpoints `GET/PATCH /organization` y `GET/POST/PATCH /admin/users` protegidos con `require_superadmin` + CSRF, gestión de sucursales/políticas/catálogos desde UI y traslado de configuración de servidor Railway fuera de `LoginView` hacia la pestaña de Superadmin. `ruff check` (`All checks passed!`), `pytest` (`19 passed`), frontend `lint`/`typecheck`/`test` (`5 passed`)/`build` OK.
 
 ## Bloqueos y riesgos
 - **PowerShell `ExecutionPolicy`:** `npm` (vía `npm.ps1`) está bloqueado en PowerShell; usar `npm.cmd` y `npx.cmd`.

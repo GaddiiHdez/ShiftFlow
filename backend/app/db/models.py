@@ -25,6 +25,10 @@ class Organization(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     __tablename__ = "organizations"
 
     name: Mapped[str] = mapped_column(String(160), nullable=False)
+    subtitle: Mapped[str | None] = mapped_column(String(160), nullable=True)
+    brand_color: Mapped[str] = mapped_column(
+        String(16), default="#4F46E5", server_default="#4F46E5", nullable=False
+    )
 
     branches: Mapped[list["Branch"]] = relationship(back_populates="organization")
 

@@ -23,6 +23,10 @@ export function normalizeApiBaseUrl(rawUrl: string): string {
   return cleaned.endsWith('/api/v1') ? cleaned : `${cleaned}/api/v1`;
 }
 
+export function getDefaultApiBaseUrl(): string {
+  return normalizeApiBaseUrl(DEFAULT_API_BASE_URL);
+}
+
 export function getApiBaseUrl(): string {
   try {
     const custom = localStorage.getItem(API_URL_STORAGE_KEY);

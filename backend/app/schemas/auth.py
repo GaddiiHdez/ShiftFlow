@@ -34,4 +34,9 @@ class AuthUserResponse(BaseModel):
     display_name: str
     csrf_token: str
     session_token: str | None = None
+    is_superadmin: bool = False
+    organization_id: uuid.UUID | None = None
+    organization_name: str | None = None
+    organization_subtitle: str | None = None
+    organization_brand_color: str = "#4F46E5"
     branches: list[AuthorizedBranchSummary]
