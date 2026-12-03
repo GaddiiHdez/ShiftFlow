@@ -4,4 +4,14 @@
     <string name="title_activity_main">ShiftFlow</string>
     <string name="package_name">com.shiftflow.app</string>
     <string name="custom_url_scheme">com.shiftflow.app</string>
+    <string name="update_title">Actualización de ShiftFlow</string>
+    <string name="update_available">La versión %1$s está disponible. ShiftFlow la descargará aquí y Android te pedirá confirmar la instalación.</string>
+    <string name="update_later">Más tarde</string>
+    <string name="update_download">Actualizar</string>
+    <string name="update_downloading">Descargando actualización de ShiftFlow…</string>
+    <string name="update_failed">No se pudo descargar, verificar o abrir la actualización. Intenta más tarde.</string>
+    <string name="update_permission_title">Permiso para actualizar</string>
+    <string name="update_permission_message">Android pide permitir la instalación desde ShiftFlow. Activa el permiso y vuelve para confirmar.</string>
+    <string name="update_open_settings">Abrir ajustes de Android</string>
+    <string name="update_permission_denied">Sin permiso, Android no puede instalar la actualización desde ShiftFlow.</string>
 </resources>

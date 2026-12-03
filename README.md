@@ -138,6 +138,20 @@ npx.cmd cap sync android
 
 ---
 
+
+### Actualizar desde la app de Android
+
+A partir de la versión **1.1.0** (código **2**), la app consulta las versiones públicas de GitHub al abrirse o volver al primer plano, con un máximo de una consulta exitosa cada seis horas. Si no hay internet o no hay versión nueva, el resto de la app sigue funcionando. Con **Actualizar**, ShiftFlow descarga y verifica el APK; Android muestra la confirmación final y, si hace falta, pide permiso para instalar desde ShiftFlow. No es una instalación silenciosa ni una función de la versión web.
+
+La versión anterior no incluye el actualizador, así que primero hay que instalar un APK compatible con esta función. Para actualizar encima sin perder los datos locales se necesita **el mismo certificado de firma** que el APK instalado (no basta el mismo nombre de paquete). Si la versión anterior era de depuración, firma la actualización con esa misma clave para esa instalación o planifica aparte la transición a una clave estable. No compartas ni subas la clave o sus contraseñas al repositorio.
+
+Para ofrecer un nuevo APK desde GitHub Releases:
+
+1. En `frontend/android/app/build.gradle`, incrementa `versionCode` y actualiza `versionName`. Compila los assets, sincroniza Capacitor y genera un **APK completo firmado** de `com.shiftflow.app` con la misma clave; no subas un AAB, APK sin firma ni un APK dividido.
+2. Nombra el archivo **`shiftflow-android-<versionCode>.apk`**, por ejemplo `shiftflow-android-3.apk`. Verifica el APK con `apksigner verify --print-certs` y revisa que el identificador y la versión coincidan con el build antes de publicar.
+3. Adjunta el APK a una **publicación pública, estable** (no borrador ni prerelease) en `GaddiiHdez/ShiftFlow`, con tag **`android-v<versionName>`**, por ejemplo `android-v1.1.1`. La app solo ofrece archivos con el SHA-256 que declara GitHub y verifica el tamaño, el paquete, el código de versión y el certificado antes de pasarlos a Android.
+4. Para comprobar el flujo en un teléfono: instala el APK anterior que ya incluye el actualizador con la misma firma, abre ShiftFlow, acepta la descarga y confirma el instalador de Android. Al volver a abrir, la nueva versión no debe ofrecerse otra vez. Para las pruebas unitarias nativas, ejecuta `bash gradlew :app:testDebugUnitTest` desde `frontend/android` (en Windows, `gradlew.bat :app:testDebugUnitTest`).
+
 ## Pruebas y Puertas de Calidad
 
 ### Backend (Docker)

@@ -33,3 +33,7 @@ Estado inicial: solo especificaciones; ninguna aplicación implementada ni prueb
   - `npx.cmd cap sync android` -> `Sync finished in 0.13s`.
 - **E2E (Playwright Chromium móvil `390x844`):**
   - `npx.cmd playwright test --reporter=list` -> `1 passed (8.3s)` (`e2e/tests/shiftflow.spec.ts`).
+
+## Actualizaciones dentro de Android (2026-12-03)
+- ShiftFlow 1.1.0 (código 2) consulta GitHub Releases al abrir o volver a la app. Solo ofrece APK estables de mayor código; al aceptar, descarga a caché privada, verifica el tamaño, SHA-256, identificador, código y firma, y entrega el archivo a la interfaz de instalación de Android.
+- Verificación aislada: `npm run build`, `npx cap sync android`, Gradle `:app:testDebugUnitTest :app:assembleDebug` (7 pruebas aprobadas; 6 del actualizador) y `apksigner verify` para el APK de prueba. No se probó la instalación en un teléfono ni se publicó un APK de distribución.
