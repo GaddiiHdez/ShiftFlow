@@ -33,3 +33,8 @@ Estado inicial: solo especificaciones; ninguna aplicación implementada ni prueb
   - `npx.cmd cap sync android` -> `Sync finished in 0.13s`.
 - **E2E (Playwright Chromium móvil `390x844`):**
   - `npx.cmd playwright test --reporter=list` -> `1 passed (8.3s)` (`e2e/tests/shiftflow.spec.ts`).
+
+## Corrección de mezcla estricta de turnos (2026-12-03)
+- La opción guardada en la política crea una regla obligatoria al cargar la planificación. Para contratos activos TC de 46 h y seis días cuenta minutos computables: 3 × 480, 2 × 450 y 1 × 420. Mantiene las excepciones existentes por ausencia aprobada y no cambia el comportamiento con la opción desactivada. La carga del fixture usa la misma regla.
+- Regresión por API con PostgreSQL 16.16 y datos sintéticos: en la versión anterior aceptaba 2 × 480 + 4 × 450 con la opción activa. Con la corrección, bloquea su validación y publicación, no genera si falta un turno válido de 420 minutos y genera/publica la mezcla correcta cuando está disponible.
+- Verificación: `alembic upgrade head` desde una base vacía, `ruff check app tests`, `pytest` (20 aprobadas), y frontend `npm run lint`, `npm run typecheck`, `npm test` (5 aprobadas) y `npm run build`. Sin despliegue ni datos reales.

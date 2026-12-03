@@ -1,6 +1,7 @@
 from datetime import date, timedelta
 from typing import Any
 
+from app.domain.shift_mix import strict_shift_mix_rule
 from app.domain.shifts import ShiftPolicyConfig, parse_break_segments
 from app.domain.snapshot import (
     AbsenceSnapshot,
@@ -111,18 +112,9 @@ def load_snapshot_from_demo_fixture(
                 )
             )
 
-    if policy_raw.get("strict_shift_mix_enabled", False):
-        rules.append(
-            RuleSnapshot(
-                id="rule-shift-mix-321",
-                rule_type="shift_mix",
-                scope="branch",
-                parameters={"mode": "classification", "counts": {"day": 3, "mixed": 2, "night": 1}},
-                priority="hard",
-                weight=10,
-                enabled=True,
-            )
-        )
+    strict_rule = strict_shift_mix_rule(policy_raw, employees)
+    if strict_rule is not None:
+        rules.append(strict_rule)
 
     tasks = tuple(
         TaskSnapshot(

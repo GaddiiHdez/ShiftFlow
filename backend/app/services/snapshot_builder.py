@@ -18,6 +18,7 @@ from app.db.models import (
     ShiftTemplate,
     TaskDefinition,
 )
+from app.domain.shift_mix import strict_shift_mix_rule
 from app.domain.shifts import ShiftPolicyConfig, parse_break_segments
 from app.domain.snapshot import (
     AbsenceSnapshot,
@@ -48,7 +49,8 @@ def build_planning_snapshot(
     policy_row = db.scalar(
         select(Policy).where(Policy.branch_id == branch_id).order_by(Policy.version.desc())
     )
-    policy_cfg = ShiftPolicyConfig.from_dict(policy_row.config if policy_row else None)
+    policy_raw = policy_row.config if policy_row else {}
+    policy_cfg = ShiftPolicyConfig.from_dict(policy_raw)
 
     employees_rows = db.scalars(
         select(Employee)
@@ -192,6 +194,10 @@ def build_planning_snapshot(
         )
         for r in rule_rows
     )
+
+    strict_rule = strict_shift_mix_rule(policy_raw, employees)
+    if strict_rule is not None:
+        rules += (strict_rule,)
 
     task_rows = db.scalars(
         select(TaskDefinition).where(
